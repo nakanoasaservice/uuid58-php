@@ -7,7 +7,7 @@ namespace NakanoAsAService\Uuid58;
 /**
  * Encode UUIDs as 22-character Base58 strings, and back.
  *
- * Implements the uuid58 specification (spec/SPEC.md) with 16-bit limb
+ * Implements the uuid58 specification with 16-bit limb
  * arithmetic, so it needs no extension (no GMP or BCMath) and works on
  * 32-bit and 64-bit builds alike.
  *
@@ -17,7 +17,7 @@ namespace NakanoAsAService\Uuid58;
  */
 final class Uuid58
 {
-    /** The Bitcoin Base58 alphabet, in ascending ASCII order (SPEC.md Section 2). */
+    /** The Bitcoin Base58 alphabet, in ascending ASCII order (spec Section 2). */
     public const ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 
     /** The largest valid uuid58 string: the encoding of 2^128 - 1. */
@@ -37,7 +37,7 @@ final class Uuid58
 
     /**
      * Encode a UUID string: hyphenated (36 characters) or 32 hex digits, in
-     * any letter case (SPEC.md Section 5.1). Every other form is rejected.
+     * any letter case (spec Section 5.1). Every other form is rejected.
      *
      * @throws Uuid58Exception invalid_length or invalid_character
      */
@@ -83,7 +83,7 @@ final class Uuid58
     }
 
     /**
-     * Decode to the lowercase hyphenated UUID string (SPEC.md Section 5.2).
+     * Decode to the lowercase hyphenated UUID string (spec Section 5.2).
      *
      * @throws Uuid58Exception invalid_length, invalid_character or overflow
      */
@@ -103,7 +103,7 @@ final class Uuid58
      */
     public static function decodeBytes(string $uuid58): string
     {
-        // SPEC.md Section 4: length, then characters, then range. Length is
+        // Spec Section 4: length, then characters, then range. Length is
         // measured in bytes; any byte >= 0x80 fails the character check.
         if (\strlen($uuid58) !== self::LENGTH) {
             throw new Uuid58Exception(
@@ -119,7 +119,7 @@ final class Uuid58
             );
         }
         // Same length and alphabet in ASCII order: byte comparison is
-        // numeric comparison (SPEC.md Section 3.2).
+        // numeric comparison (spec Section 3.2).
         if (strcmp($uuid58, self::MAX_UUID58) > 0) {
             throw new Uuid58Exception(ErrorKind::Overflow, 'Value exceeds 128 bits');
         }
@@ -144,7 +144,7 @@ final class Uuid58
     }
 
     /**
-     * True exactly when `decode($value)` would succeed (SPEC.md Section 6).
+     * True exactly when `decode($value)` would succeed (spec Section 6).
      * Never throws; non-string values return false.
      */
     public static function isUuid58(mixed $value): bool
