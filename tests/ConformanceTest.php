@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 use Ramsey\Uuid\Uuid;
 
 /**
- * Runs every applicable case in spec/vectors.json (SPEC.md Section 8).
+ * Runs every applicable case in spec/vectors.json (spec Section 8).
  *
  * Skipped: encode.invalid_integers, because this implementation has no
  * integer API (PHP integers are at most 64 bits).
@@ -104,7 +104,7 @@ final class ConformanceTest extends TestCase
     public function testMetadata(): void
     {
         $vectors = self::vectors();
-        self::assertSame('1.1.0', $vectors['spec_version']);
+        self::assertSame('1.1.1', $vectors['spec_version']);
         self::assertSame(Uuid58::ALPHABET, $vectors['alphabet']);
 
         $max = '';

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace NakanoAsAService\Uuid58;
 
 /**
- * The error kinds of the uuid58 specification (SPEC.md Section 7).
+ * The error kinds of the uuid58 specification (spec Section 7).
  * Each case's value is the kind's name in the specification.
  */
 enum ErrorKind: string

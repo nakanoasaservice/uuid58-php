@@ -16,7 +16,7 @@ f4b247fd-1f87-45d4-aa06-1c6fc0a8dfaf  ⇄  XDY9dmBbcMBXqcRvYw8xJ2
 - **Sortable**: sorting uuid58 strings byte-wise (`strcmp`, binary collation)
   sorts the UUIDs numerically, so UUIDv7 IDs stay time-ordered.
 - **Stable spec, well tested**: implements
-  [uuid58 spec 1.1.0](https://github.com/nakanoasaservice/uuid58/blob/main/spec/SPEC.md)
+  [uuid58 spec 1.1.1](https://nakanoasaservice.github.io/uuid58/spec/)
   and passes its 200+ shared
   [test vectors](https://github.com/nakanoasaservice/uuid58/blob/main/spec/vectors.json),
   so output matches every other language.
@@ -24,7 +24,7 @@ f4b247fd-1f87-45d4-aa06-1c6fc0a8dfaf  ⇄  XDY9dmBbcMBXqcRvYw8xJ2
   16-bit limbs, so GMP and BCMath are not needed. PHP 8.1 or later.
 
 [Try it in your browser](https://nakanoasaservice.github.io/uuid58/) ·
-[Specification](https://github.com/nakanoasaservice/uuid58/blob/main/spec/SPEC.md) ·
+[Specification](https://nakanoasaservice.github.io/uuid58/spec/) ·
 [Other languages](https://github.com/nakanoasaservice/uuid58#install)
 
 ## Install
@@ -84,7 +84,7 @@ way: `Uuid58::encodeBytes($uuid->getBytes())`, and for Symfony UID
 Invalid input throws `Uuid58Exception` (a subclass of
 `InvalidArgumentException`). Its `kind` property is an `ErrorKind` enum
 whose value is the spec error kind
-([SPEC.md Section 7](https://github.com/nakanoasaservice/uuid58/blob/main/spec/SPEC.md#7-errors)):
+([spec Section 7](https://nakanoasaservice.github.io/uuid58/spec/#errors)):
 
 | `ErrorKind`        | Value                 | Thrown when                                                         |
 | ------------------ | --------------------- | ------------------------------------------------------------------- |
@@ -123,7 +123,7 @@ All methods are static on `NakanoAsAService\Uuid58\Uuid58`.
 ### Accepted UUID strings
 
 `encode` accepts exactly two textual forms, in any letter case
-([SPEC.md Section 5.1](https://github.com/nakanoasaservice/uuid58/blob/main/spec/SPEC.md#51-accepted-forms)):
+([spec Section 5.1](https://nakanoasaservice.github.io/uuid58/spec/#accepted-forms)):
 
 - hyphenated, 36 characters: `f4b247fd-1f87-45d4-aa06-1c6fc0a8dfaf`
 - plain, 32 hex digits: `f4b247fd1f8745d4aa061c6fc0a8dfaf`
@@ -135,7 +135,7 @@ with `Ramsey\Uuid\Uuid::fromString()` first and use `RamseyUuid58::encode()`.
 ## Compatibility
 
 This package implements
-[uuid58 spec 1.1.0](https://github.com/nakanoasaservice/uuid58/blob/main/spec/SPEC.md)
+[uuid58 spec 1.1.1](https://nakanoasaservice.github.io/uuid58/spec/)
 and passes every case in
 [`spec/vectors.json`](https://github.com/nakanoasaservice/uuid58/blob/main/spec/vectors.json)
 in CI. A string encoded here decodes to the same UUID with every other

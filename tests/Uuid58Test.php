@@ -13,7 +13,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Tests beyond spec/vectors.json: byte inputs JSON cannot express
- * (SPEC.md Section 4.1), PHP-specific pitfalls, the API surface, and
+ * (spec Section 4.1), PHP-specific pitfalls, the API surface, and
  * properties checked on random values.
  */
 final class Uuid58Test extends TestCase

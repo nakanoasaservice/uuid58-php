@@ -8,7 +8,7 @@ use InvalidArgumentException;
 
 /**
  * Thrown for invalid input. `$kind` tells callers which spec error kind
- * (SPEC.md Section 7) occurred; the message is not part of the specification.
+ * (spec Section 7) occurred; the message is not part of the specification.
  */
 final class Uuid58Exception extends InvalidArgumentException
 {
